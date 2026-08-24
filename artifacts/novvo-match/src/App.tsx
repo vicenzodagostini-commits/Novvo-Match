@@ -185,7 +185,7 @@ function EventPicker({
       <div className="w-full max-w-lg rounded-t-[28px] bg-[hsl(var(--card))] p-6 shadow-2xl sm:rounded-[28px] sm:p-7">
         <div className="mb-6 flex items-start justify-between">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--secondary))]">Seu ingresso</p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--muted-foreground))]">Seu ingresso</p>
             <h2 className="mt-2 font-display text-3xl tracking-[-0.04em]">Onde vamos nos encontrar?</h2>
           </div>
            <button onClick={onClose} className="rounded-full p-2 text-[hsl(var(--muted-foreground))] transition hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))]" data-testid="button-close-event-picker" aria-label="Fechar seletor de evento">
@@ -209,7 +209,7 @@ function EventPicker({
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-2 font-semibold">
                     {event.title}
-                    {active && <Check size={15} className="text-[hsl(var(--secondary))]" />}
+                    {active && <Check size={15} className="text-[hsl(var(--muted-foreground))]" />}
                   </span>
                   <span className="mt-1 block text-xs text-[hsl(var(--muted-foreground))]">{event.date}</span>
                   <span className="mt-1 block text-xs text-[hsl(var(--muted-foreground))]">{event.venue}</span>
@@ -262,7 +262,7 @@ function EventDetails({ event, onBack, onJoin }: { event: EventOption; onBack: (
             <div className="flex items-center justify-between gap-4"><div><p className="text-xs text-[hsl(var(--secondary))]">Confirmados</p><p className="mt-1 font-display text-3xl">{event.people} pessoas</p></div><Users size={28} className="text-[hsl(var(--secondary))]" /></div>
           </div>
           <p className="mt-7 text-sm leading-7 text-[hsl(var(--muted-foreground))]">Uma manhã para respirar, se movimentar e encontrar pessoas que também escolheram começar o dia com mais presença. Conheça sua turma antes de chegar e torne o primeiro oi mais fácil.</p>
-          <div className="mt-7 flex items-end justify-between gap-5 border-t border-[hsl(var(--border))] pt-6"><div><p className="text-xs text-[hsl(var(--muted-foreground))]">Ingresso a partir de</p><p className="mt-1 font-display text-3xl text-[hsl(var(--accent))]">R$ 89</p></div><button onClick={onJoin} className="rounded-full bg-[hsl(var(--primary))] px-5 py-3.5 text-sm font-semibold text-[hsl(var(--primary-foreground))] transition hover:-translate-y-0.5" data-testid="button-guarantee-ticket">Garantir Ingresso</button></div>
+          <div className="mt-7 flex items-end justify-between gap-5 border-t border-[hsl(var(--border))] pt-6"><div><p className="text-xs text-[hsl(var(--muted-foreground))]">Ingresso a partir de</p><p className="mt-1 font-display text-3xl text-[hsl(var(--primary))]">R$ 89</p></div><button onClick={onJoin} className="rounded-full bg-[hsl(var(--primary))] px-5 py-3.5 text-sm font-semibold text-[hsl(var(--primary-foreground))] transition hover:-translate-y-0.5" data-testid="button-guarantee-ticket">Garantir Ingresso</button></div>
         </div>
       </div>
     </section>
@@ -312,8 +312,8 @@ function Discover({
   if (!currentPerson) {
     return (
       <div className="flex min-h-[70vh] flex-col items-center justify-center px-5 text-center">
-        <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-[28px] bg-[hsl(var(--secondary))]/15 text-[hsl(var(--secondary))]"><Check size={34} /></div>
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--secondary))]">Você viu todo mundo</p>
+        <div className="mb-5 flex h-20 w-20 items-center justify-center rounded-[28px] bg-[hsl(var(--secondary))]/15 text-[hsl(var(--muted-foreground))]"><Check size={34} /></div>
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--muted-foreground))]">Você viu todo mundo</p>
         <h1 className="mt-3 font-display text-4xl tracking-[-0.05em]">Tudo em dia por aqui.</h1>
         <p className="mt-3 max-w-sm text-sm leading-6 text-[hsl(var(--muted-foreground))]">Vamos deixar a porta aberta para novas pessoas com ingresso. Enquanto isso, confira seus matches e combine um plano.</p>
         <button onClick={onEventClick} className="mt-7 flex items-center gap-2 rounded-full bg-[hsl(var(--primary))] px-5 py-3 text-sm font-semibold text-[hsl(var(--primary-foreground))] transition hover:-translate-y-0.5" data-testid="button-switch-event-empty">Escolher outro evento <ArrowUpRight size={16} /></button>
@@ -325,10 +325,10 @@ function Discover({
     <section className="mx-auto w-full max-w-2xl pb-28">
       <div className="mb-7 flex items-start justify-between gap-4 px-1">
         <div>
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--secondary))]">Pessoas no seu evento</p>
-          <h1 className="mt-2 font-display text-[clamp(2.45rem,9vw,4.4rem)] leading-[0.93] tracking-[-0.06em]">Chegue<br /><span className="text-[hsl(var(--secondary))]">acompanhado.</span></h1>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--muted-foreground))]">Pessoas no seu evento</p>
+          <h1 className="mt-2 font-display text-[clamp(2.45rem,9vw,4.4rem)] leading-[0.93] tracking-[-0.06em]">Chegue<br /><span className="text-[hsl(var(--muted-foreground))]">acompanhado.</span></h1>
         </div>
-        <button onClick={onFilters} className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] transition hover:border-[hsl(var(--secondary))] hover:text-[hsl(var(--secondary))]" data-testid="button-open-filters" aria-label="Open discovery filters">
+        <button onClick={onFilters} className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--foreground))] transition hover:border-[hsl(var(--secondary))] hover:text-[hsl(var(--muted-foreground))]" data-testid="button-open-filters" aria-label="Open discovery filters">
           <SlidersHorizontal size={17} />
         </button>
       </div>
@@ -342,7 +342,7 @@ function Discover({
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="flex items-center gap-1.5 text-xs font-medium text-[hsl(var(--muted-foreground))]"><MapPin size={13} /> {currentPerson.location}</p>
-              <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[hsl(var(--secondary))]"><Clock3 size={13} /> {currentPerson.timing}</p>
+              <p className="mt-2 flex items-center gap-1.5 text-xs font-medium text-[hsl(var(--muted-foreground))]"><Clock3 size={13} /> {currentPerson.timing}</p>
             </div>
             <button onClick={() => setShowDetails((value) => !value)} className="flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold text-[hsl(var(--foreground))] transition hover:bg-[hsl(var(--muted))]" data-testid={`button-details-${currentPerson.id}`}>
               {showDetails ? 'Menos' : 'Mais'} <ChevronRight size={14} className={`transition ${showDetails ? 'rotate-90' : ''}`} />
@@ -355,9 +355,9 @@ function Discover({
         </div>
       </div>
       <div className="mt-5 flex items-center justify-center gap-3">
-        <button onClick={onPass} className="flex h-14 w-14 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] shadow-[var(--shadow-sm)] transition hover:-translate-y-1 hover:border-[hsl(var(--secondary))] hover:text-[hsl(var(--secondary))] active:scale-95" data-testid={`button-pass-${currentPerson.id}`} aria-label={`Pass on ${currentPerson.name}`}><X size={23} strokeWidth={2.5} /></button>
+        <button onClick={onPass} className="flex h-14 w-14 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] shadow-[var(--shadow-sm)] transition hover:-translate-y-1 hover:border-[hsl(var(--secondary))] hover:text-[hsl(var(--muted-foreground))] active:scale-95" data-testid={`button-pass-${currentPerson.id}`} aria-label={`Pass on ${currentPerson.name}`}><X size={23} strokeWidth={2.5} /></button>
         <button onClick={onLike} className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-[var(--shadow-md)] transition hover:-translate-y-1 hover:rotate-3 active:scale-95" data-testid={`button-like-${currentPerson.id}`} aria-label={`Like ${currentPerson.name}`}><Heart size={29} fill="currentColor" strokeWidth={2} /></button>
-        <button onClick={() => setShowDetails(true)} className="flex h-14 w-14 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] shadow-[var(--shadow-sm)] transition hover:-translate-y-1 hover:border-[hsl(var(--secondary))] hover:text-[hsl(var(--secondary))] active:scale-95" data-testid={`button-view-${currentPerson.id}`} aria-label={`Ver mais sobre ${currentPerson.name}`}><ArrowUpRight size={22} /></button>
+        <button onClick={() => setShowDetails(true)} className="flex h-14 w-14 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] shadow-[var(--shadow-sm)] transition hover:-translate-y-1 hover:border-[hsl(var(--secondary))] hover:text-[hsl(var(--muted-foreground))] active:scale-95" data-testid={`button-view-${currentPerson.id}`} aria-label={`Ver mais sobre ${currentPerson.name}`}><ArrowUpRight size={22} /></button>
       </div>
       <p className="mt-4 text-center font-mono text-[9px] uppercase tracking-[0.16em] text-[hsl(var(--muted-foreground))]">Um oi sem pressão, se fizer sentido</p>
     </section>
@@ -368,13 +368,13 @@ function Matches({ matches, onChat }: { matches: Person[]; onChat: (person: Pers
   return (
     <section className="mx-auto w-full max-w-2xl pb-28">
       <div className="mb-8">
-        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--secondary))]">Sua turma</p>
-        <h1 className="mt-2 font-display text-5xl tracking-[-0.06em]">Matches<span className="text-[hsl(var(--secondary))]">.</span></h1>
+        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--muted-foreground))]">Sua turma</p>
+        <h1 className="mt-2 font-display text-5xl tracking-[-0.06em]">Matches<span className="text-[hsl(var(--muted-foreground))]">.</span></h1>
         <p className="mt-3 text-sm leading-6 text-[hsl(var(--muted-foreground))]">A parte boa antes do evento: um pouco menos de desconhecido.</p>
       </div>
       {matches.length === 0 ? (
         <div className="rounded-[26px] border border-dashed border-[hsl(var(--border))] bg-[hsl(var(--card))]/70 px-6 py-12 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[hsl(var(--secondary))]/20 text-[hsl(var(--secondary))]"><Heart size={26} /></div>
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[hsl(var(--secondary))]/20 text-[hsl(var(--muted-foreground))]"><Heart size={26} /></div>
           <h2 className="mt-5 font-display text-2xl">Seu primeiro oi está por aí.</h2>
           <p className="mx-auto mt-2 max-w-xs text-sm leading-6 text-[hsl(var(--muted-foreground))]">Continue descobrindo pessoas no seu evento. Os likes mútuos aparecem aqui.</p>
         </div>
@@ -386,7 +386,7 @@ function Matches({ matches, onChat }: { matches: Person[]; onChat: (person: Pers
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2 font-semibold">{person.name}, {person.age}<span className="h-1.5 w-1.5 rounded-full bg-[hsl(var(--secondary))]" /></span>
                 <span className="mt-1 block truncate text-xs text-[hsl(var(--muted-foreground))]">{person.timing} · {person.tags[0]}</span>
-        <span className="mt-2 block text-xs font-medium text-[hsl(var(--secondary))]">Dizer oi</span>
+                <span className="mt-2 block text-xs font-medium text-[hsl(var(--muted-foreground))]">Dizer oi</span>
               </span>
               <ChevronRight size={18} className="text-[hsl(var(--muted-foreground))] transition group-hover:translate-x-1" />
             </button>
@@ -418,7 +418,7 @@ function Chat({ person, messages, onSend, onBack }: { person: Person; messages: 
       <div className="mb-6 flex items-center gap-3">
         <button onClick={onBack} className="flex h-9 w-9 items-center justify-center rounded-full border border-[hsl(var(--border))] transition hover:bg-[hsl(var(--muted))]" data-testid="button-back-matches" aria-label="Voltar para matches"><ChevronRight size={18} className="rotate-180" /></button>
         <Avatar person={person} size="sm" />
-        <div className="min-w-0 flex-1"><p className="font-semibold">{person.name}</p><p className="text-xs text-[hsl(var(--secondary))]">Match em {events[0].title}</p></div>
+        <div className="min-w-0 flex-1"><p className="font-semibold">{person.name}</p><p className="text-xs text-[hsl(var(--muted-foreground))]">Match em {events[0].title}</p></div>
         <button className="flex h-9 w-9 items-center justify-center rounded-full text-[hsl(var(--muted-foreground))] transition hover:bg-[hsl(var(--muted))]" data-testid="button-chat-more" aria-label="Mais opções da conversa"><MoreHorizontal size={19} /></button>
       </div>
       <div className="mb-5 flex flex-1 flex-col justify-end gap-3">
@@ -446,7 +446,7 @@ function Profile() {
   return (
     <section className="mx-auto w-full max-w-2xl pb-28">
       <div className="mb-8 flex items-start justify-between">
-        <div><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--secondary))]">Sua presença</p><h1 className="mt-2 font-display text-5xl tracking-[-0.06em]">Perfil<span className="text-[hsl(var(--secondary))]">.</span></h1></div>
+        <div><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--muted-foreground))]">Sua presença</p><h1 className="mt-2 font-display text-5xl tracking-[-0.06em]">Perfil<span className="text-[hsl(var(--muted-foreground))]">.</span></h1></div>
         <button onClick={() => notify('A edição do perfil está pronta para o seu próximo evento.') } className="flex h-10 w-10 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] transition hover:bg-[hsl(var(--muted))]" data-testid="button-edit-profile" aria-label="Editar perfil"><Pencil size={16} /></button>
       </div>
       <div className="overflow-hidden rounded-[27px] bg-[hsl(var(--secondary))] p-5 text-[hsl(var(--secondary-foreground))] shadow-[var(--shadow-md)]">
@@ -473,7 +473,7 @@ function Toggle({ on, onClick, testId }: { on: boolean; onClick: () => void; tes
 }
 
 function SettingRow({ icon, title, detail, action, onClick, testId, last = false }: { icon: ReactNode; title: string; detail: string; action: ReactNode; onClick?: () => void; testId: string; last?: boolean }) {
-  return <div onClick={onClick} className={`flex w-full items-center gap-3 px-4 py-4 text-left transition hover:bg-[hsl(var(--muted))]/50 ${onClick ? 'cursor-pointer' : ''} ${!last ? 'border-b border-[hsl(var(--border))]' : ''}`} data-testid={testId}><span className="text-[hsl(var(--secondary))]">{icon}</span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{title}</span><span className="mt-0.5 block text-xs text-[hsl(var(--muted-foreground))]">{detail}</span></span>{action}</div>;
+  return <div onClick={onClick} className={`flex w-full items-center gap-3 px-4 py-4 text-left transition hover:bg-[hsl(var(--muted))]/50 ${onClick ? 'cursor-pointer' : ''} ${!last ? 'border-b border-[hsl(var(--border))]' : ''}`} data-testid={testId}><span className="text-[hsl(var(--muted-foreground))]">{icon}</span><span className="min-w-0 flex-1"><span className="block text-sm font-semibold">{title}</span><span className="mt-0.5 block text-xs text-[hsl(var(--muted-foreground))]">{detail}</span></span>{action}</div>;
 }
 
 function MatchModal({ person, onClose, onChat }: { person: Person; onClose: () => void; onChat: () => void }) {
@@ -500,7 +500,7 @@ function Sidebar({ page, onNavigate }: { page: string; onNavigate: (page: string
 
 function BottomNav({ page, onNavigate }: { page: string; onNavigate: (page: string) => void }) {
   const items = [{ id: 'event', label: 'Evento', icon: <CalendarDays size={20} /> }, { id: 'feed', label: 'Feed', icon: <Compass size={20} /> }, { id: 'matches', label: 'Matches', icon: <Heart size={20} /> }];
-  return <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-[hsl(var(--border))] bg-[hsl(var(--card))]/95 px-5 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md md:hidden"><div className="mx-auto flex max-w-md items-center justify-around">{items.map((item) => <button key={item.id} onClick={() => onNavigate(item.id)} className={`flex min-w-[72px] flex-col items-center gap-1 rounded-xl px-3 py-2 text-[10px] font-semibold transition ${page === item.id ? 'text-[hsl(var(--secondary))]' : 'text-[hsl(var(--muted-foreground))]'}`} data-testid={`mobile-nav-${item.id}`}>{item.icon}{item.label}{item.id === 'matches' && <span className="absolute ml-9 mt-[-17px] rounded-full bg-[hsl(var(--secondary))] px-1.5 text-[9px] text-[hsl(var(--secondary-foreground))]">2</span>}</button>)}</div></nav>;
+  return <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-[hsl(var(--border))] bg-[hsl(var(--card))]/95 px-5 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md md:hidden"><div className="mx-auto flex max-w-md items-center justify-around">{items.map((item) => <button key={item.id} onClick={() => onNavigate(item.id)} className={`flex min-w-[72px] flex-col items-center gap-1 rounded-xl px-3 py-2 text-[10px] font-semibold transition ${page === item.id ? 'text-[hsl(var(--muted-foreground))]' : 'text-[hsl(var(--muted-foreground))]'}`} data-testid={`mobile-nav-${item.id}`}>{item.icon}{item.label}{item.id === 'matches' && <span className="absolute ml-9 mt-[-17px] rounded-full bg-[hsl(var(--secondary))] px-1.5 text-[9px] text-[hsl(var(--secondary-foreground))]">2</span>}</button>)}</div></nav>;
 }
 
 function Home() {
@@ -578,7 +578,7 @@ function Home() {
       <BottomNav page={page} onNavigate={navigate} />
       {eventPickerOpen && <EventPicker selected={event} onSelect={(next) => { setEvent(next); setPersonIndex(0); }} onClose={() => setEventPickerOpen(false)} />}
       {matchPerson && <MatchModal person={matchPerson} onClose={() => setMatchPerson(null)} onChat={() => openChat(matchPerson)} />}
-      {filterOpen && <div className="fixed inset-0 z-40 flex items-end justify-center bg-[hsl(var(--primary))]/20 p-0 backdrop-blur-[2px] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label="Preferências de descoberta"><div className="w-full max-w-md rounded-t-[28px] bg-[hsl(var(--card))] p-6 shadow-2xl sm:rounded-[28px]"><div className="flex items-center justify-between"><div><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--secondary))]">Preferências de descoberta</p><h2 className="mt-2 font-display text-3xl">Vamos com calma.</h2></div><button onClick={() => setFilterOpen(false)} className="rounded-full p-2 transition hover:bg-[hsl(var(--muted))]" data-testid="button-close-filters" aria-label="Fechar preferências"><X size={20} /></button></div><div className="mt-6 space-y-3"><div className="rounded-2xl bg-[hsl(var(--muted))] p-4"><p className="text-sm font-semibold">Só pessoas em {event.title}</p><p className="mt-1 text-xs leading-5 text-[hsl(var(--muted-foreground))]">Primeiro o contexto. Sem matches amplos, sem feed infinito.</p></div><div className="flex items-center justify-between rounded-2xl border border-[hsl(var(--border))] p-4"><div><p className="text-sm font-semibold">Mostrar quem chega por perto</p><p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">Pessoas em um raio de 8 km</p></div><Toggle on={nearbyOnly} onClick={() => setNearbyOnly((value) => !value)} testId="button-toggle-nearby" /></div></div><button onClick={() => setFilterOpen(false)} className="mt-6 w-full rounded-full bg-[hsl(var(--primary))] py-3.5 text-sm font-semibold text-[hsl(var(--primary-foreground))] transition hover:-translate-y-0.5" data-testid="button-apply-filters">Pronto</button></div></div>}
+      {filterOpen && <div className="fixed inset-0 z-40 flex items-end justify-center bg-[hsl(var(--primary))]/20 p-0 backdrop-blur-[2px] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label="Preferências de descoberta"><div className="w-full max-w-md rounded-t-[28px] bg-[hsl(var(--card))] p-6 shadow-2xl sm:rounded-[28px]"><div className="flex items-center justify-between"><div><p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--muted-foreground))]">Preferências de descoberta</p><h2 className="mt-2 font-display text-3xl">Vamos com calma.</h2></div><button onClick={() => setFilterOpen(false)} className="rounded-full p-2 transition hover:bg-[hsl(var(--muted))]" data-testid="button-close-filters" aria-label="Fechar preferências"><X size={20} /></button></div><div className="mt-6 space-y-3"><div className="rounded-2xl bg-[hsl(var(--muted))] p-4"><p className="text-sm font-semibold">Só pessoas em {event.title}</p><p className="mt-1 text-xs leading-5 text-[hsl(var(--muted-foreground))]">Primeiro o contexto. Sem matches amplos, sem feed infinito.</p></div><div className="flex items-center justify-between rounded-2xl border border-[hsl(var(--border))] p-4"><div><p className="text-sm font-semibold">Mostrar quem chega por perto</p><p className="mt-1 text-xs text-[hsl(var(--muted-foreground))]">Pessoas em um raio de 8 km</p></div><Toggle on={nearbyOnly} onClick={() => setNearbyOnly((value) => !value)} testId="button-toggle-nearby" /></div></div><button onClick={() => setFilterOpen(false)} className="mt-6 w-full rounded-full bg-[hsl(var(--primary))] py-3.5 text-sm font-semibold text-[hsl(var(--primary-foreground))] transition hover:-translate-y-0.5" data-testid="button-apply-filters">Pronto</button></div></div>}
       {location !== '/' && null}
     </div>
   );
