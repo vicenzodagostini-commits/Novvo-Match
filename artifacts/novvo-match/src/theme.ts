@@ -25,4 +25,35 @@ export const NOVVO_CSS_VARIABLES = {
   '--novvo-primary-soft': 'color-mix(in srgb, var(--novvo-primary) 10%, var(--novvo-surface))',
   '--novvo-secondary-soft': 'color-mix(in srgb, var(--novvo-secondary) 24%, var(--novvo-surface))',
   '--novvo-accent-soft': 'color-mix(in srgb, var(--novvo-accent) 26%, var(--novvo-surface))',
+  '--novvo-primary-deep': 'color-mix(in srgb, var(--novvo-primary) 88%, black)',
+  '--background': '195 6% 82%',
+  '--foreground': '197 72% 18%',
+  '--border': '197 41% 28%',
+  '--input': '197 41% 28%',
+  '--ring': '188 28% 62%',
+  '--card': '195 6% 90%',
+  '--card-foreground': '197 72% 18%',
+  '--card-border': '197 41% 28%',
+  '--popover': '195 6% 90%',
+  '--popover-foreground': '197 72% 18%',
+  '--popover-border': '197 41% 28%',
+  '--primary': '197 72% 18%',
+  '--primary-foreground': '195 6% 82%',
+  '--secondary': '188 28% 62%',
+  '--secondary-foreground': '197 72% 18%',
+  '--muted': '195 6% 76%',
+  '--muted-foreground': '197 41% 28%',
+  '--accent': '43 100% 63%',
+  '--accent-foreground': '197 72% 18%',
+  '--destructive': '3 71% 39%',
+  '--destructive-foreground': '195 6% 82%',
+  '--sidebar': '197 72% 18%',
+  '--sidebar-foreground': '195 6% 82%',
+  '--sidebar-border': '197 41% 28%',
 } as const;
+
+export function applyNovvoTheme() {
+  Object.entries(NOVVO_CSS_VARIABLES).forEach(([name, value]) => {
+    document.documentElement.style.setProperty(name, value);
+  });
+}

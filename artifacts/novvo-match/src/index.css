@@ -83,10 +83,10 @@
   --border: var(--novvo-muted);
   --input: var(--novvo-muted);
   --ring: var(--novvo-secondary);
-  --card: color-mix(in srgb, var(--novvo-primary) 88%, black);
+  --card: var(--novvo-primary-deep);
   --card-foreground: var(--novvo-surface);
   --card-border: var(--novvo-muted);
-  --popover: color-mix(in srgb, var(--novvo-primary) 88%, black);
+  --popover: var(--novvo-primary-deep);
   --popover-foreground: var(--novvo-surface);
   --popover-border: var(--novvo-muted);
   --primary: var(--novvo-surface);
@@ -99,7 +99,7 @@
   --accent-foreground: var(--novvo-primary);
   --destructive: var(--novvo-danger);
   --destructive-foreground: var(--novvo-surface);
-  --sidebar: color-mix(in srgb, var(--novvo-primary) 88%, black);
+  --sidebar: var(--novvo-primary-deep);
   --sidebar-foreground: var(--novvo-surface);
   --sidebar-border: var(--novvo-muted);
 }
