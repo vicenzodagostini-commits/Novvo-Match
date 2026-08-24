@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Novvo Match"
+description = "App mobile-first que conecta pessoas inscritas no mesmo evento de bem-estar e fitness para se conhecerem antes do evento, com descoberta por evento, matches e conversas."
+version = "1.0.0"
+id = "artifacts/novvo-match"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19310
+
+[services.development]
+run = "pnpm --filter @workspace/novvo-match run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/novvo-match", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/novvo-match/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19310"
+BASE_PATH = "/"
