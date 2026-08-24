@@ -1,4 +1,4 @@
-import { type CSSProperties, useMemo, useState } from 'react';
+import { type CSSProperties, useEffect, useMemo, useState } from 'react';
 import {
   ArrowUpRight,
   Bell,
@@ -30,6 +30,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import NotFound from '@/pages/not-found';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
+import { NOVVO_CSS_VARIABLES, NOVVO_THEME } from './theme';
 
 type EventOption = {
   id: string;
@@ -61,7 +62,7 @@ const events: EventOption[] = [
     date: 'Sat, Jun 22 · 7:30 AM',
     venue: 'Crissy Field, San Francisco',
     people: 24,
-    color: '#f1846e',
+    color: NOVVO_THEME.secondary,
   },
   {
     id: 'reset',
@@ -69,7 +70,7 @@ const events: EventOption[] = [
     date: 'Sun, Jun 30 · 10:00 AM',
     venue: 'The Midway, San Francisco',
     people: 42,
-    color: '#4caaa0',
+    color: NOVVO_THEME.primary,
   },
   {
     id: 'runclub',
@@ -77,7 +78,7 @@ const events: EventOption[] = [
     date: 'Thu, Jul 04 · 6:15 PM',
     venue: 'Palisades, San Francisco',
     people: 31,
-    color: '#d7c44a',
+    color: NOVVO_THEME.accent,
   },
 ];
 
@@ -92,7 +93,7 @@ const people: Person[] = [
     location: 'Noe Valley · 2 mi',
     timing: 'Getting there at 7:10',
     tags: ['Pilates', 'Coffee walk', 'First timer'],
-    color: '#ed836e',
+    color: NOVVO_THEME.secondary,
     matched: true,
   },
   {
@@ -105,7 +106,7 @@ const people: Person[] = [
     location: 'Mission · 3 mi',
     timing: 'Getting there at 7:05',
     tags: ['5k pace', 'Design nerd', 'New to SF'],
-    color: '#4b9e98',
+    color: NOVVO_THEME.primary,
   },
   {
     id: 'rhea',
@@ -117,7 +118,7 @@ const people: Person[] = [
     location: 'Richmond · 4 mi',
     timing: 'Getting there at 7:20',
     tags: ['Trail runs', 'Sound baths', 'Matcha'],
-    color: '#d2bd48',
+    color: NOVVO_THEME.accent,
   },
   {
     id: 'sam',
@@ -129,7 +130,7 @@ const people: Person[] = [
     location: 'Bernal · 2 mi',
     timing: 'Getting there at 7:15',
     tags: ['Mobility', 'Film camera', 'Playlist swap'],
-    color: '#9b8fd2',
+    color: NOVVO_THEME.muted,
   },
 ];
 
@@ -148,7 +149,7 @@ function Avatar({
   const sizes = { sm: 'h-10 w-10 text-xs', md: 'h-14 w-14 text-sm', lg: 'h-20 w-20 text-lg', xl: 'h-28 w-28 text-2xl' };
   return (
     <div
-      className={`${sizes[size]} ${ring ? 'ring-4 ring-[hsl(var(--card))] ring-offset-2 ring-offset-[hsl(var(--secondary))]' : ''} flex shrink-0 items-center justify-center rounded-full font-semibold text-[#23263c] shadow-sm`}
+      className={`${sizes[size]} ${ring ? 'ring-4 ring-[hsl(var(--card))] ring-offset-2 ring-offset-[hsl(var(--secondary))]' : ''} flex shrink-0 items-center justify-center rounded-full font-semibold text-[hsl(var(--primary))] shadow-sm`}
       style={{ backgroundColor: person.color }}
       aria-label={`${person.name} avatar`}
       data-testid={`avatar-${person.name.toLowerCase()}`}
@@ -161,9 +162,9 @@ function Avatar({
 function LogoMark() {
   return (
     <div className="flex items-center gap-2" data-testid="brand-novvo">
-      <div className="relative flex h-8 w-8 items-center justify-center rounded-[11px] bg-[hsl(var(--accent))] text-[#23263c]">
-        <span className="absolute h-3 w-3 rounded-full border-[2px] border-[#23263c]" />
-        <span className="absolute h-[2px] w-5 rotate-45 bg-[#23263c]" />
+      <div className="relative flex h-8 w-8 items-center justify-center rounded-[11px] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]">
+        <span className="absolute h-3 w-3 rounded-full border-[2px] border-[hsl(var(--primary-foreground))]" />
+        <span className="absolute h-[2px] w-5 rotate-45 bg-[hsl(var(--primary-foreground))]" />
       </div>
       <span className="font-display text-[22px] leading-none tracking-[-0.04em]">novvo</span>
     </div>
@@ -180,7 +181,7 @@ function EventPicker({
   onClose: () => void;
 }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#23263c]/30 p-0 backdrop-blur-[2px] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label="Choose an event">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[hsl(var(--primary))]/30 p-0 backdrop-blur-[2px] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label="Choose an event">
       <div className="w-full max-w-lg rounded-t-[28px] bg-[hsl(var(--card))] p-6 shadow-2xl sm:rounded-[28px] sm:p-7">
         <div className="mb-6 flex items-start justify-between">
           <div>
@@ -237,24 +238,55 @@ function EventPill({ event, onClick }: { event: EventOption; onClick: () => void
   );
 }
 
+function EventDetails({ event, onBack, onJoin }: { event: EventOption; onBack: () => void; onJoin: () => void }) {
+  return (
+    <section className="mx-auto w-full max-w-2xl pb-28" data-testid="page-evento">
+      <button onClick={onBack} className="mb-5 flex items-center gap-2 text-sm font-semibold text-[hsl(var(--muted-foreground))] transition hover:text-[hsl(var(--primary))]" data-testid="button-back-event">
+        <ChevronRight size={17} className="rotate-180" /> Voltar para descobrir
+      </button>
+      <div className="overflow-hidden rounded-[28px] border border-[hsl(var(--border))] bg-[hsl(var(--card))] shadow-[var(--shadow-md)]">
+        <div className="relative flex min-h-[260px] items-end overflow-hidden bg-[hsl(var(--primary))] p-6 text-[hsl(var(--primary-foreground))] sm:min-h-[330px]">
+          <div className="absolute -right-10 -top-16 h-64 w-64 rounded-full border-[30px] border-[hsl(var(--secondary))]/40" />
+          <div className="absolute -bottom-28 -left-10 h-72 w-72 rounded-full bg-[hsl(var(--secondary))]/25" />
+          <div className="relative">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[hsl(var(--secondary))]">Seu evento</p>
+            <h1 className="mt-3 max-w-md font-display text-5xl leading-[0.95] tracking-[-0.06em] sm:text-6xl">{event.title}</h1>
+          </div>
+        </div>
+        <div className="p-6 sm:p-8">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex items-start gap-3"><CalendarDays className="mt-0.5 text-[hsl(var(--primary))]" size={19} /><div><p className="text-xs text-[hsl(var(--muted-foreground))]">Data e hora</p><p className="mt-1 text-sm font-semibold">{event.date}</p></div></div>
+            <div className="flex items-start gap-3"><MapPin className="mt-0.5 text-[hsl(var(--primary))]" size={19} /><div><p className="text-xs text-[hsl(var(--muted-foreground))]">Local</p><p className="mt-1 text-sm font-semibold">{event.venue}</p></div></div>
+          </div>
+          <div className="mt-7 rounded-2xl bg-[hsl(var(--primary))] p-5 text-[hsl(var(--primary-foreground))]">
+            <div className="flex items-center justify-between gap-4"><div><p className="text-xs text-[hsl(var(--secondary))]">Confirmados</p><p className="mt-1 font-display text-3xl">{event.people} pessoas</p></div><Users size={28} className="text-[hsl(var(--secondary))]" /></div>
+          </div>
+          <p className="mt-7 text-sm leading-7 text-[hsl(var(--muted-foreground))]">Uma manhã para respirar, se movimentar e encontrar pessoas que também escolheram começar o dia com mais presença. Conheça sua turma antes de chegar e torne o primeiro oi mais fácil.</p>
+          <div className="mt-7 flex items-end justify-between gap-5 border-t border-[hsl(var(--border))] pt-6"><div><p className="text-xs text-[hsl(var(--muted-foreground))]">Ingresso a partir de</p><p className="mt-1 font-display text-3xl text-[hsl(var(--accent-foreground))]">R$ 89</p></div><button onClick={onJoin} className="rounded-full bg-[hsl(var(--primary))] px-5 py-3.5 text-sm font-semibold text-[hsl(var(--primary-foreground))] transition hover:-translate-y-0.5" data-testid="button-guarantee-ticket">Garantir Ingresso</button></div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function PersonVisual({ person }: { person: Person }) {
   return (
     <div
       className="card-photo relative flex min-h-[290px] flex-1 items-end overflow-hidden rounded-[22px] p-5 sm:min-h-[335px]"
-      style={{ '--photo-bg': `linear-gradient(135deg, ${person.color} 0%, #f7d9ae 48%, #506e73 100%)` } as CSSProperties}
+      style={{ '--photo-bg': `linear-gradient(135deg, ${person.color} 0%, ${NOVVO_THEME.secondary} 48%, ${NOVVO_THEME.primary} 100%)` } as CSSProperties}
       data-testid={`visual-profile-${person.id}`}
     >
-      <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full border-[24px] border-[#f8ddb4]/40" />
-      <div className="absolute -bottom-20 -left-8 h-64 w-64 rounded-full bg-[#23263c]/10" />
+      <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full border-[24px] border-[var(--novvo-surface)]/40" />
+      <div className="absolute -bottom-20 -left-8 h-64 w-64 rounded-full bg-[hsl(var(--primary))]/10" />
       <div className="relative z-10 flex w-full items-end justify-between">
         <div className="flex items-center gap-3">
           <Avatar person={person} size="xl" ring />
           <div className="mb-1">
-            <p className="font-display text-3xl leading-none tracking-[-0.05em] text-[#23263c]">{person.name}</p>
-            <p className="mt-1 text-xs font-medium text-[#23263c]/70">{person.age} · {person.role}</p>
+            <p className="font-display text-3xl leading-none tracking-[-0.05em] text-[hsl(var(--primary))]">{person.name}</p>
+            <p className="mt-1 text-xs font-medium text-[hsl(var(--primary))]/70">{person.age} · {person.role}</p>
           </div>
         </div>
-        <span className="rounded-full bg-[#f8f0dd]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[#23263c]/70">Pass holder</span>
+        <span className="rounded-full bg-[var(--novvo-surface)]/80 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-[hsl(var(--primary))]/70">Pass holder</span>
       </div>
     </div>
   );
@@ -324,7 +356,7 @@ function Discover({
       </div>
       <div className="mt-5 flex items-center justify-center gap-3">
         <button onClick={onPass} className="flex h-14 w-14 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] shadow-[var(--shadow-sm)] transition hover:-translate-y-1 hover:border-[hsl(var(--accent))] hover:text-[hsl(var(--accent))] active:scale-95" data-testid={`button-pass-${currentPerson.id}`} aria-label={`Pass on ${currentPerson.name}`}><X size={23} strokeWidth={2.5} /></button>
-        <button onClick={onLike} className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[hsl(var(--accent))] text-[#23263c] shadow-[0_8px_18px_rgba(241,132,110,.3)] transition hover:-translate-y-1 hover:rotate-3 hover:shadow-[0_12px_24px_rgba(241,132,110,.4)] active:scale-95" data-testid={`button-like-${currentPerson.id}`} aria-label={`Like ${currentPerson.name}`}><Heart size={29} fill="currentColor" strokeWidth={2} /></button>
+        <button onClick={onLike} className="flex h-[68px] w-[68px] items-center justify-center rounded-full bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-[var(--shadow-md)] transition hover:-translate-y-1 hover:rotate-3 active:scale-95" data-testid={`button-like-${currentPerson.id}`} aria-label={`Like ${currentPerson.name}`}><Heart size={29} fill="currentColor" strokeWidth={2} /></button>
         <button onClick={() => setShowDetails(true)} className="flex h-14 w-14 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] text-[hsl(var(--muted-foreground))] shadow-[var(--shadow-sm)] transition hover:-translate-y-1 hover:border-[hsl(var(--secondary))] hover:text-[hsl(var(--secondary))] active:scale-95" data-testid={`button-view-${currentPerson.id}`} aria-label={`View more about ${currentPerson.name}`}><ArrowUpRight size={22} /></button>
       </div>
       <p className="mt-4 text-center font-mono text-[9px] uppercase tracking-[0.16em] text-[hsl(var(--muted-foreground))]">A low-pressure hello, if it feels right</p>
@@ -418,8 +450,8 @@ function Profile() {
         <button onClick={() => notify('Profile editing is ready for your next event.') } className="flex h-10 w-10 items-center justify-center rounded-full border border-[hsl(var(--border))] bg-[hsl(var(--card))] transition hover:bg-[hsl(var(--muted))]" data-testid="button-edit-profile" aria-label="Edit profile"><Pencil size={16} /></button>
       </div>
       <div className="overflow-hidden rounded-[27px] bg-[hsl(var(--secondary))] p-5 text-[hsl(var(--secondary-foreground))] shadow-[var(--shadow-md)]">
-        <div className="flex items-center gap-4"><Avatar person={{ name: 'You', initials: 'AR', color: '#f6cfa7' }} size="xl" /><div><p className="font-display text-3xl tracking-[-0.05em]">Alex Rivera</p><p className="mt-1 text-sm opacity-75">Curious, active, usually early</p></div></div>
-        <div className="mt-6 flex flex-wrap gap-2"><span className="rounded-full bg-[#e5f0df]/80 px-3 py-1.5 text-xs text-[#23263c]">Yoga</span><span className="rounded-full bg-[#e5f0df]/80 px-3 py-1.5 text-xs text-[#23263c]">Long walks</span><span className="rounded-full bg-[#e5f0df]/80 px-3 py-1.5 text-xs text-[#23263c]">Good playlists</span></div>
+        <div className="flex items-center gap-4"><Avatar person={{ name: 'You', initials: 'AR', color: NOVVO_THEME.accent }} size="xl" /><div><p className="font-display text-3xl tracking-[-0.05em]">Alex Rivera</p><p className="mt-1 text-sm opacity-75">Curious, active, usually early</p></div></div>
+        <div className="mt-6 flex flex-wrap gap-2"><span className="rounded-full bg-[hsl(var(--surface))]/80 px-3 py-1.5 text-xs text-[hsl(var(--primary))]">Yoga</span><span className="rounded-full bg-[hsl(var(--surface))]/80 px-3 py-1.5 text-xs text-[hsl(var(--primary))]">Long walks</span><span className="rounded-full bg-[hsl(var(--surface))]/80 px-3 py-1.5 text-xs text-[hsl(var(--primary))]">Good playlists</span></div>
       </div>
       <div className="mt-8">
         <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[hsl(var(--muted-foreground))]">Settings</p>
@@ -446,10 +478,10 @@ function SettingRow({ icon, title, detail, action, onClick, testId, last = false
 
 function MatchModal({ person, onClose, onChat }: { person: Person; onClose: () => void; onChat: () => void }) {
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[#23263c]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label="New match">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-[hsl(var(--primary))]/35 p-0 backdrop-blur-[2px] sm:items-center sm:p-5" role="dialog" aria-modal="true" aria-label="New match">
       <div className="pop-in w-full max-w-sm overflow-hidden rounded-t-[30px] bg-[hsl(var(--card))] text-center shadow-2xl sm:rounded-[30px]">
         <div className="relative overflow-hidden bg-[hsl(var(--secondary))] px-6 pb-7 pt-9 text-[hsl(var(--secondary-foreground))]">
-          <div className="absolute -left-8 -top-12 h-40 w-40 rounded-full border-[22px] border-[#e5f0df]/30" />
+          <div className="absolute -left-8 -top-12 h-40 w-40 rounded-full border-[22px] border-[var(--novvo-surface)]/30" />
           <Sparkles className="relative mx-auto mb-4 text-[hsl(var(--accent))]" size={25} />
           <p className="relative font-mono text-[10px] uppercase tracking-[0.2em] opacity-75">It’s a match</p>
           <h2 className="relative mt-2 font-display text-4xl tracking-[-0.06em]">Good energy, {person.name}.</h2>
@@ -463,16 +495,18 @@ function MatchModal({ person, onClose, onChat }: { person: Person; onClose: () =
 
 function Sidebar({ page, onNavigate }: { page: string; onNavigate: (page: string) => void }) {
   const items = [{ id: 'discover', label: 'Discover', icon: <Compass size={19} /> }, { id: 'matches', label: 'Matches', icon: <Heart size={19} /> }, { id: 'profile', label: 'Profile', icon: <UserRound size={19} /> }];
-  return <aside className="hidden w-[220px] shrink-0 flex-col border-r border-[hsl(var(--border))] bg-[hsl(var(--card))]/65 p-6 md:flex"><LogoMark /><div className="mt-14 flex flex-col gap-2">{items.map((item) => <button key={item.id} onClick={() => onNavigate(item.id)} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition ${page === item.id ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))]'}`} data-testid={`nav-${item.id}`}>{item.icon}{item.label}{item.id === 'matches' && <span className="ml-auto rounded-full bg-[hsl(var(--accent))] px-2 py-0.5 text-[10px] text-[#23263c]">2</span>}</button>)}</div><div className="mt-auto rounded-2xl bg-[hsl(var(--muted))] p-4"><p className="font-display text-lg leading-tight">Same room.<br />Less strange.</p><p className="mt-2 text-[11px] leading-5 text-[hsl(var(--muted-foreground))]">Novvo is for the hello before the hello.</p></div></aside>;
+  return <aside className="hidden w-[220px] shrink-0 flex-col border-r border-[hsl(var(--border))] bg-[hsl(var(--card))]/65 p-6 md:flex"><LogoMark /><div className="mt-14 flex flex-col gap-2">{items.map((item) => <button key={item.id} onClick={() => onNavigate(item.id)} className={`flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold transition ${page === item.id ? 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]' : 'text-[hsl(var(--muted-foreground))] hover:bg-[hsl(var(--muted))] hover:text-[hsl(var(--foreground))]'}`} data-testid={`nav-${item.id}`}>{item.icon}{item.label}{item.id === 'matches' && <span className="ml-auto rounded-full bg-[hsl(var(--accent))] px-2 py-0.5 text-[10px] text-[hsl(var(--accent-foreground))]">2</span>}</button>)}</div><div className="mt-auto rounded-2xl bg-[hsl(var(--muted))] p-4"><p className="font-display text-lg leading-tight">Same room.<br />Less strange.</p><p className="mt-2 text-[11px] leading-5 text-[hsl(var(--muted-foreground))]">Novvo is for the hello before the hello.</p></div></aside>;
 }
 
 function BottomNav({ page, onNavigate }: { page: string; onNavigate: (page: string) => void }) {
   const items = [{ id: 'discover', label: 'Discover', icon: <Compass size={20} /> }, { id: 'matches', label: 'Matches', icon: <Heart size={20} /> }, { id: 'profile', label: 'Profile', icon: <UserRound size={20} /> }];
-  return <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-[hsl(var(--border))] bg-[hsl(var(--card))]/95 px-5 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md md:hidden"><div className="mx-auto flex max-w-md items-center justify-around">{items.map((item) => <button key={item.id} onClick={() => onNavigate(item.id)} className={`flex min-w-[72px] flex-col items-center gap-1 rounded-xl px-3 py-2 text-[10px] font-semibold transition ${page === item.id ? 'text-[hsl(var(--secondary))]' : 'text-[hsl(var(--muted-foreground))]'}`} data-testid={`mobile-nav-${item.id}`}>{item.icon}{item.label}{item.id === 'matches' && <span className="absolute ml-9 mt-[-17px] rounded-full bg-[hsl(var(--accent))] px-1.5 text-[9px] text-[#23263c]">2</span>}</button>)}</div></nav>;
+  return <nav className="fixed bottom-0 left-0 right-0 z-30 border-t border-[hsl(var(--border))] bg-[hsl(var(--card))]/95 px-5 pb-[max(10px,env(safe-area-inset-bottom))] pt-2 backdrop-blur-md md:hidden"><div className="mx-auto flex max-w-md items-center justify-around">{items.map((item) => <button key={item.id} onClick={() => onNavigate(item.id)} className={`flex min-w-[72px] flex-col items-center gap-1 rounded-xl px-3 py-2 text-[10px] font-semibold transition ${page === item.id ? 'text-[hsl(var(--secondary))]' : 'text-[hsl(var(--muted-foreground))]'}`} data-testid={`mobile-nav-${item.id}`}>{item.icon}{item.label}{item.id === 'matches' && <span className="absolute ml-9 mt-[-17px] rounded-full bg-[hsl(var(--accent))] px-1.5 text-[9px] text-[hsl(var(--accent-foreground))]">2</span>}</button>)}</div></nav>;
 }
 
 function Home() {
-  const [page, setPage] = useState('discover');
+  const [location, setLocation] = useLocation();
+  const routePage = location === '/evento' ? 'event' : location === '/matches' ? 'matches' : 'feed';
+  const [page, setPage] = useState(routePage);
   const [event, setEvent] = useState(events[0]);
   const [eventPickerOpen, setEventPickerOpen] = useState(false);
   const [filterOpen, setFilterOpen] = useState(false);
@@ -484,9 +518,15 @@ function Home() {
   const [messages, setMessages] = useState<Record<string, string[]>>({ maya: ['Hey Alex — looks like we have the same very early idea of fun.', 'Want to find check-in together?'], rhea: ['Hi Alex! I’m keeping an eye out for the teal flags.'] });
   const [nearbyOnly, setNearbyOnly] = useState(true);
   const currentPerson = people[personIndex];
-  const location = useLocation()[0];
   const activePage = chatPerson ? 'chat' : page;
   const pageTitle = useMemo(() => activePage === 'discover' ? 'Discover' : activePage === 'matches' ? 'Matches' : activePage === 'profile' ? 'Profile' : 'Chat', [activePage]);
+
+  useEffect(() => {
+    setPage(routePage);
+    Object.entries(NOVVO_CSS_VARIABLES).forEach(([name, value]) => {
+      document.documentElement.style.setProperty(name, value);
+    });
+  }, [routePage]);
 
   const advance = () => setPersonIndex((index) => (index + 1) % people.length);
   const pass = () => advance();
@@ -510,6 +550,8 @@ function Home() {
   const navigate = (nextPage: string) => {
     setChatPerson(null);
     setPage(nextPage);
+    const paths: Record<string, string> = { event: '/evento', feed: '/feed', discover: '/feed', matches: '/matches', profile: '/feed' };
+    setLocation(paths[nextPage] ?? '/feed');
   };
 
   return (
@@ -527,7 +569,8 @@ function Home() {
             </div>
           </header>
           <div className="px-5 py-8 sm:px-8 md:px-12 md:py-12">
-            {activePage === 'discover' && <Discover event={event} currentPerson={currentPerson} onEventClick={() => setEventPickerOpen(true)} onPass={pass} onLike={like} onFilters={() => setFilterOpen(true)} />}
+            {activePage === 'event' && <EventDetails event={event} onBack={() => navigate('feed')} onJoin={() => navigate('feed')} />}
+            {activePage === 'feed' && <Discover event={event} currentPerson={currentPerson} onEventClick={() => setEventPickerOpen(true)} onPass={pass} onLike={like} onFilters={() => setFilterOpen(true)} />}
             {activePage === 'matches' && <Matches matches={matches} onChat={setChatPerson} />}
             {activePage === 'profile' && <Profile />}
             {activePage === 'chat' && chatPerson && <Chat person={chatPerson} messages={messages[chatPerson.id] ?? []} onSend={sendMessage} onBack={() => setChatPerson(null)} />}
@@ -544,7 +587,7 @@ function Home() {
 }
 
 function Router() {
-  return <ErrorBoundary resetKey={useLocation()[0]}><Switch><Route path="/" component={Home} /><Route component={NotFound} /></Switch></ErrorBoundary>;
+  return <ErrorBoundary resetKey={useLocation()[0]}><Switch><Route path="/" component={Home} /><Route path="/evento" component={Home} /><Route path="/feed" component={Home} /><Route path="/matches" component={Home} /><Route component={NotFound} /></Switch></ErrorBoundary>;
 }
 
 function App() {
